@@ -1,0 +1,13 @@
+# build artifacts / binaries
+go/dw
+go/dw_*
+go/dirtywrap_*
+*.exe
+*.test
+*.out
+
+# editor / OS
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
