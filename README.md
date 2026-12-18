@@ -14,8 +14,16 @@ Go-порт публичного proof-of-concept **CVE-2026-145930 «Dirty Wrap
 
 ## Что в репозитории
 
-- `DirtyWrap_astra.py`, `DirtyWrap_hardened.py` — оригинальные Python-PoC **без изменений**
-  (© 2026 Juan Agustin Niccolini, MIT).
+- `DirtyWrap_astra.py`, `DirtyWrap_hardened.py` — **доработанные** Python-версии оригинального
+  `DirtyWrap.py` (© 2026 Juan Agustin Niccolini, MIT):
+  - `DirtyWrap_astra.py` — ELF64-валидация, трансляция `e_entry` в файловое смещение через PT_LOAD
+    (работает и на ET_EXEC/non-PIE, например `su` в Astra Linux), PN_XNUM, проверки коротких чтений;
+  - `DirtyWrap_hardened.py` — всё из astra + размер страницы из ядра (`os.getpagesize()`),
+    проверка `e_machine`/архитектуры хоста, предупреждение об отсутствии setuid, `DIRTYWRAP_TARGET`,
+    парсинг ELF вынесен в `resolve_entry_offset()`.
+- `upstream/DirtyWrap.py`, `upstream/README.md` — оригинал с апстрима для сравнения
+  (<https://github.com/AgusNicco/DirtyWrap>, © 2026 Juan Agustin Niccolini, MIT): hardcode `/bin/su`,
+  `entry_off = e_entry` (только PIE), страница 4096, без ELF-валидации.
 - `go/` — порт на Go (только стандартная библиотека, без cgo → статический бинарник Linux x86-64):
   - `go/astra/main.go` — точный порт `DirtyWrap_astra.py`;
   - `go/hardened/main.go` — порт `DirtyWrap_hardened.py` + доработки:
